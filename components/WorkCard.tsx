@@ -41,7 +41,7 @@ export function WorkCard({ item, delay = 0 }: WorkCardProps) {
       >
         <div className="relative aspect-[4/3] w-full overflow-hidden bg-zinc-900">
           {/* Poster / thumbnail */}
-          {thumbnailUrl && (
+          {thumbnailUrl ? (
             <Image
               src={thumbnailUrl}
               alt={item.title}
@@ -49,6 +49,10 @@ export function WorkCard({ item, delay = 0 }: WorkCardProps) {
               className="object-cover transition duration-300 group-hover:scale-105"
               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
             />
+          ) : (
+            <div className="flex h-full w-full items-center justify-center text-zinc-500 dark:text-zinc-400">
+              No preview
+            </div>
           )}
           {/* Hover: YouTube embed (autoplay muted) */}
           <div
